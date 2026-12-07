@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://obitodontmiss.com/sitemap.xml
+Sitemap: https://www.obitodontmiss.com/sitemap.xml

@@ -10,7 +10,7 @@ Every inner page stays short: pictures, screenshots and motion explain; text onl
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://obitodontmiss.com/"
+SITE = "https://www.obitodontmiss.com/"
 EMAIL = re.search(r'var EMAIL = "([^"]+)"', (ROOT / "start.js").read_text(encoding="utf-8")).group(1)
 CV_PDF = "https://drive.google.com/file/d/1oCUyu1GkoWwNqqH4_JQkOYa33pHKjpPn/view"
 PORTFOLIO_PDF = "https://drive.google.com/file/d/1D9tKqW_MYync5WpGFlgu2_bwcb4kbUMA/view"
