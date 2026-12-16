@@ -243,25 +243,25 @@ def work():
 
 def packages():
     p = "../"
-    def card(id_, name, line, items, detail, check, img, main=False):
+    def card(id_, name, line, items, detail, check, img, main=False, check_to="contact/?need=A%20free%20check"):
         li = "".join(f"<li>{x}</li>" for x in items)
         q = name.replace(" ", "%20")
         return (f'<article class="pk3{" main" if main else ""} rv" id="{id_}"><div class="pk3-im">{img}</div><div class="pk3-tx"><h2>{name}</h2><p>{line}</p><ul>{li}</ul>'
                 f'<div class="pk3-go"><a class="btn-p" href="{p}contact/?need={q}">Start <span class="arr" aria-hidden="true"></span></a>'
-                f'<a class="btn-s" href="{p}contact/?need=A%20free%20check">{check}</a></div>'
+                f'<a class="btn-s" href="{p}{check_to}">{check}</a></div>'
                 f'<a class="more" href="{p}{detail}">Full breakdown &rarr;</a></div></article>')
     body = (card("community", "Community Growth", "A Telegram and Discord people come back to.",
                  ["A diagnosis first", "A weekly live moment, hosted", "A report every two weeks"], "community/", "Free community check",
                  pic(p, "tg-runesoul-help", "", 900, 1251, "top", lazy=False), True)
-            + card("engine", "Content Engine", "An X account people actually read, in your voice.",
-                   ["Voice and facts set up once", "A week of posts, written and checked", "You approve every post"], "engine/", "Free X check",
-                   pic(p, "space-sunpump", "", 900, 506, lazy=False))
+            + card("engine", "Content Engine", "Your X and LinkedIn, done for you.",
+                   ["Written in your voice", "Every fact checked", "You approve every post"], "engine/", "Two weeks free",
+                   pic(p, "space-sunpump", "", 900, 506, lazy=False), check_to="engine/#plans")
             + card("guard", "DontMiss Guard", "Scam cover for the hours your team sleeps.",
-                   ["Catches fake admins and links", "Answers only with approved facts", "A shadow week first"], "guard/", "Free Telegram check",
+                   ["Catches fake admins and links", "Answers only with approved facts", "A free week first"], "guard/", "Free Telegram check",
                    GUARD_MOCK))
-    steps = """<ol class="flow rv"><li><b>Brief</b>a minute</li><li><b>Call</b>20 minutes</li><li><b>Scope</b>three options, priced</li><li><b>Start</b>half upfront, USDC or USDT</li></ol>"""
+    steps = """<ol class="flow rv"><li><b>Brief</b>a minute</li><li><b>Call</b>20 minutes</li><li><b>Scope</b>three options, priced</li><li><b>Start</b>invoice in USDC or USDT</li></ol>"""
     return (head(p, "Packages · Leslie Odiaka (Obito)", "Community Growth, the Content Engine and DontMiss Guard, each with a free first step.", "packages/")
-            + header(p, "Packages") + '<main id="main"><div class="ph"><h1>Packages</h1><p class="lead">Three ways in. Each starts with a free check.</p></div>'
+            + header(p, "Packages") + '<main id="main"><div class="ph"><h1>Packages</h1><p class="lead">Three ways in. Each starts free.</p></div>'
             + f'<div class="sec" style="padding-top:20px"><div class="in"><div class="pk3s">{body}</div>'
             + f'<p class="aside rv">Only need your AMAs recapped? <a href="{p}contact/?need=AMA%20recaps">Start with recaps</a></p>'
             + f'<h2 class="h2 rv" style="margin-top:56px">How we start</h2>{steps}</div></div>'
@@ -334,7 +334,7 @@ def notfound():
 def write(rel, html):
     f = ROOT / rel
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(html, encoding="utf-8")
+    f.write_text(html, encoding="utf-8", newline="\n")
 
 
 def refresh_old(rel, cur):
@@ -353,10 +353,9 @@ def refresh_old(rel, cur):
     s = re.sub(r'<meta name="theme-color"[^>]*>(<meta name="theme-color"[^>]*>)?', '<meta name="theme-color" content="#F6F4EF">', s)
     s = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" type="image/png" href="../img/favicon.png">', s)
     s = s.replace("Sora:wght@400;600;700&", "Sora:wght@400;600;700;800&")
-    # Add Vercel Analytics if not already present
     if "vercel-insights" not in s:
         s = s.replace("</head>", '<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>\n</head>')
-    f.write_text(s, encoding="utf-8")
+    f.write_text(s, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
@@ -369,7 +368,7 @@ if __name__ == "__main__":
     write("404.html", notfound())
     for rel, cur in [("community/index.html", "Packages"), ("engine/index.html", "Packages"), ("guard/index.html", "Packages"), ("data/index.html", "CV")]:
         refresh_old(rel, cur)
-    urls = ["", "work/", "packages/", "community/", "engine/", "guard/", "cv/", "about/", "contact/"]
+    urls = ["", "work/", "packages/", "community/", "engine/", "guard/", "guard/how-it-works/", "cv/", "about/", "contact/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
